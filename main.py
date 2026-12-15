@@ -31,6 +31,8 @@ def check(line: str) -> list[str]:
         problems.append(f"length {len(line)} outside 1-200")
     if "\n" in line or "\r" in line:
         problems.append("must be a single line")
+    if line != line.strip():
+        problems.append("leading or trailing whitespace")
     try:
         line.encode("utf-8")
     except UnicodeEncodeError:
